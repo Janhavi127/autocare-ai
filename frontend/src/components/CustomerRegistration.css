@@ -1,22 +1,26 @@
 
 .registration-section {
+  width: 100%;
   max-width: 650px;
-  margin: 45px auto;
-  padding: 30px;
-  background: #171b25;
-  border: 1px solid #303747;
+  margin: 40px auto;
+  padding: 28px;
+  box-sizing: border-box;
+  background: #1c1c1c;
+  border: 1px solid #343434;
   border-radius: 18px;
-  color: #fff;
+  color: #f5f5f5;
 }
 
 .registration-section h2 {
-  font-size: 25px;
-  margin-bottom: 8px;
+  font-size: 24px;
+  margin: 0 0 8px;
+  color: #fff;
 }
 
 .registration-section > p {
-  color: #aab2c0;
+  color: #aaa;
   margin-bottom: 25px;
+  font-size: 14px;
 }
 
 .registration-section form {
@@ -26,50 +30,75 @@
 }
 
 .registration-section h3 {
-  margin: 15px 0 5px;
+  margin: 16px 0 4px;
   font-size: 16px;
-  color: #f59b54;
+  color: #ff9b4a;
 }
 
 .registration-section input,
 .registration-section select {
   width: 100%;
   padding: 14px;
-  background: #222938;
+  box-sizing: border-box;
+  background: #262626;
   color: #fff;
-  border: 1px solid #394355;
+  border: 1px solid #3a3a3a;
   border-radius: 9px;
   font-size: 14px;
   outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.registration-section input::placeholder {
+  color: #858585;
 }
 
 .registration-section input:focus,
 .registration-section select:focus {
-  border-color: #f59b54;
+  border-color: #ff8c32;
+}
+
+.registration-section select option {
+  background: #262626;
+  color: #fff;
 }
 
 .registration-section button {
   margin-top: 12px;
-  padding: 15px;
-  background: #f28b45;
+  padding: 14px;
+  background: #ff8c32;
   color: #171717;
   border: none;
   border-radius: 9px;
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
 .registration-section button:hover {
-  background: #ffab69;
+  background: #ffab62;
+  transform: translateY(-2px);
 }
 
 .registration-section button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
 .registration-section form p {
   color: #8ee0a5;
   font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .registration-section {
+    margin: 25px auto;
+    padding: 20px;
+  }
+
+  .registration-section h2 {
+    font-size: 21px;
+  }
 }

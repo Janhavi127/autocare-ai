@@ -1,6 +1,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { CalendarDays, RefreshCw, XCircle } from "lucide-react";
+import "./MyBookings.css";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
