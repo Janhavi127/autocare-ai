@@ -1,0 +1,75 @@
+
+.registration-section {
+  max-width: 650px;
+  margin: 45px auto;
+  padding: 30px;
+  background: #171b25;
+  border: 1px solid #303747;
+  border-radius: 18px;
+  color: #fff;
+}
+
+.registration-section h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.registration-section > p {
+  color: #aab2c0;
+  margin-bottom: 25px;
+}
+
+.registration-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.registration-section h3 {
+  margin: 15px 0 5px;
+  font-size: 16px;
+  color: #f59b54;
+}
+
+.registration-section input,
+.registration-section select {
+  width: 100%;
+  padding: 14px;
+  background: #222938;
+  color: #fff;
+  border: 1px solid #394355;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+}
+
+.registration-section input:focus,
+.registration-section select:focus {
+  border-color: #f59b54;
+}
+
+.registration-section button {
+  margin-top: 12px;
+  padding: 15px;
+  background: #f28b45;
+  color: #171717;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.registration-section button:hover {
+  background: #ffab69;
+}
+
+.registration-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.registration-section form p {
+  color: #8ee0a5;
+  font-size: 14px;
+}

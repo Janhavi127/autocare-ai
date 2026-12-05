@@ -57,3 +57,8 @@ class AppointmentResponse(BaseModel):
     issue_description: str
     booking_status: str
     created_at: datetime
+
+class AppointmentWithDetailsResponse(AppointmentResponse):
+    vehicle_brand: str
+    vehicle_model: str
+    registration_number: str

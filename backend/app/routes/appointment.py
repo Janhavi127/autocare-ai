@@ -12,6 +12,8 @@ from app.models.vehicle import Vehicle
 from app.models.service_centre import ServiceCentre
 from app.models.service_slot import ServiceSlot
 from app.schemas.response import AppointmentResponse
+from app.models.vehicle import Vehicle
+from app.schemas.response import AppointmentWithDetailsResponse
 
 router = APIRouter(prefix="/api/appointments", tags=["Appointments"])
 
@@ -244,8 +246,42 @@ def cancel_appointment(
         raise
 
 
+# 4. GET ALL APPOINTMENTS FOR A CUSTOMER
+@router.get(
+    "/customer/{customer_id}",
+    response_model=list[AppointmentWithDetailsResponse]
+)
+def get_customer_appointments(
+    customer_id: int,
+    db: Session = Depends(get_db)
+):
+    results = db.query(
+        Appointment,
+        Vehicle.brand,
+        Vehicle.model,
+        Vehicle.registration_number
+    ).join(
+        Vehicle,
+        Appointment.vehicle_id == Vehicle.vehicle_id
+    ).filter(
+        Appointment.customer_id == customer_id
+    ).order_by(
+        Appointment.created_at.desc()
+    ).all()
+
+    return [
+        {
+            **AppointmentResponse.model_validate(appointment).model_dump(),
+            "vehicle_brand": brand,
+            "vehicle_model": model,
+            "registration_number": registration
+        }
+        for appointment, brand, model, registration in results
+    ]
+
+
 # 4. GET APPOINTMENT DETAILS
-@router.get("/{appointment_id}", response_model=AppointmentResponse)
+@router.get("/{appointment_id}", response_model=AppointmentWithDetailsResponse)
 def get_appointment(
     appointment_id: int,
     db: Session = Depends(get_db)

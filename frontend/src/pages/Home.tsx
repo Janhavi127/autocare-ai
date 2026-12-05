@@ -11,6 +11,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { type FunctionCall, type LiveServerMessage } from "@google/genai";
+import CustomerRegistration from "../components/CustomerRegistration";
+import MyBookings from "../components/MyBookings";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
@@ -512,6 +514,8 @@ function Home() {
             </div>
           </div>
         </section>
+                <CustomerRegistration />
+                <MyBookings />
 
         <footer>
           <ShieldCheck size={15} />
